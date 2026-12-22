@@ -1,0 +1,70 @@
+{
+  "caption_style": "phrase",
+  "cast": {
+    "mia": "mia",
+    "leo": "red"
+  },
+  "beats": [
+    {
+      "text": "You kept the key? I made two.",
+      "set": "bedroom",
+      "look": "room_night",
+      "life": [
+        0,
+        0
+      ],
+      "place": {
+        "mia": [
+          -2,
+          0,
+          -22
+        ],
+        "leo": [
+          2,
+          0,
+          22
+        ]
+      },
+      "do": [
+        {
+          "who": "mia",
+          "do": "speak",
+          "at": "w0",
+          "until": "w4",
+          "face": "worried"
+        },
+        {
+          "who": "leo",
+          "do": "blink",
+          "at": "w2",
+          "face": "neutral"
+        },
+        {
+          "who": "leo",
+          "do": "speak",
+          "at": "w4",
+          "face": "happy"
+        },
+        {
+          "who": "mia",
+          "do": "face",
+          "at": "w6",
+          "face": "shock"
+        }
+      ],
+      "shots": [
+        {
+          "on": "mia",
+          "size": "xclose",
+          "az": 12
+        },
+        {
+          "at": "w4",
+          "on": "leo",
+          "size": "xclose",
+          "az": -12
+        }
+      ]
+    }
+  ]
+}
