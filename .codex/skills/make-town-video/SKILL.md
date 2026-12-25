@@ -19,7 +19,7 @@ If `settings.json` is missing or a command says something isn't installed, use t
 - **They gave an idea:** write the script with the `town-story-scripts` skill. Show them the script (just the text,
   plus the title) and ask "Want me to make this, or change anything?" Wait for a yes.
 - **They have nothing:** use `town-story-scripts` to pitch 3 ideas and let them pick.
-- **Length:** for a first video suggest 45-60 seconds (renders faster). Default otherwise ~90 s.
+- **Length:** Follow PROJECT_INSTRUCTIONS.md. Choose a natural runtime up to 150 seconds.
 - Pick a short folder name: lowercase, underscores (`nose_grows`).
 
 ## 2. Start it
@@ -68,7 +68,9 @@ python make_video.py voice <name> --target <seconds>
 ```
 
 Uses the voice in settings.json (free Microsoft voice by default; falls back to free Kokoro if that fails).
-`--target` is the length they wanted. If the user recorded their own voice, put it at
+`--target` uses the chosen story duration. Verify the narration timing and final MP4 duration with ffprobe.
+If either exceeds 150 seconds, tighten the edit and recheck. Get permission before changing user-supplied text.
+If the user recorded their own voice, put it at
 `bounce/clips/<name>/audio/vo_raw.mp3` first; it always wins. `--redo` makes a fresh voice after a script change.
 
 ## 5. Check and fix (repeat until 0 problems)

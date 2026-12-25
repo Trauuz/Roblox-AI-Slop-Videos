@@ -11,8 +11,8 @@ beginners. Show them the script as plain text and ask before building.
 ## 1. Before writing
 
 1. If there's no premise, pitch ideas (section 6) and let the user pick. Ask at most one question.
-2. Length: ask, or suggest **45-60 s for a first video** (faster to render). Longer stories (90-140 s) are where this
-   format usually does best once they're comfortable.
+2. Follow PROJECT_INSTRUCTIONS.md. Let the story determine the runtime up to 150 seconds.
+   Estimate spoken time including pauses and visual beats. End when the payoff lands.
 3. Cast: use the bundled characters (`python make_video.py cast`, picture `assets/cast_lineup.jpg`). Use short,
    original names (Leo, Mia, Jax...).
 4. If `my-notes/what-works.md` exists, read it first: the user's own results beat anything in this file.
@@ -34,7 +34,7 @@ beginners. Show them the script as plain text and ask before building.
 | 90 s | 390 | 82 |
 | 120 s | 520 | 110 |
 
-Count the words; don't estimate. Stay within 5%.
+Count the words. The table gives examples. The 5% word budget tolerance never extends the runtime limit.
 
 **Choose the structure that fits the premise.** For a mystery, comedy or emotional story, use the
 short mystery outline below. For a chase or rescue, use the action outline. Mix them only when the
