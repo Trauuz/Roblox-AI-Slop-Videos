@@ -57,8 +57,9 @@ def sample(name, t):
     if not v:
         return None
     return v[int(t * 1000 + 7) % len(v)]
-vr = rms(vo[np.abs(vo) > 0.01])
-K = 10 ** ((vr + 5) / 20) / 0.9           # a gain-1.0 effect peaks ~5 dB over the voice RMS (v2: was +11, too loud)
+speech = vo[np.abs(vo) > 0.01]
+vr = rms(speech) if speech.size else -20.0
+SFX_OVER_VOICE_DB = 1.5
 sfx = np.zeros(n)
 for ev in (json.load(open('sfx.json')) if os.path.exists('sfx.json') else []):
     t, name, gain = ev[:3]
@@ -73,7 +74,11 @@ for ev in (json.load(open('sfx.json')) if os.path.exists('sfx.json') else []):
             x = x[:L].copy(); f = min(L // 2, int(0.25 * SR)); x[-f:] *= np.linspace(1, 0, f)
     i = int(max(0, t) * SR); m = min(len(x), n - i)
     if m > 0:
-        sfx[i:i + m] += x[:m] * gain * K
+        sfx[i:i + m] += x[:m] * gain
+# Match the combined effects once, preserving relative cue gains and ignoring quiet tails.
+active = np.abs(sfx) > np.max(np.abs(sfx)) * 0.01
+if active.any():
+    sfx *= 10 ** ((vr + SFX_OVER_VOICE_DB - rms(sfx[active])) / 20)
 # ---- ambience beds: amb.json [[t0, t1, name, db_under_voice], ...], looped, 0.15 s fades at the cuts
 amb = np.zeros(n)
 for t0, t1, name, db in (json.load(open('amb.json')) if os.path.exists('amb.json') else []):
@@ -93,7 +98,7 @@ for t0, t1, name, db in (json.load(open('amb.json')) if os.path.exists('amb.json
 e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
 music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 22)) - rms(music)) / 20); music *= duck
 mix = vo + music + sfx + amb; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
-save('audio/mix.wav', mix * 0.8)
+save('audio/mix.wav', mix * min(0.8, 0.98 / max(1e-9, np.max(np.abs(mix)))))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af', 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1:LRA=5', '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
-print(json.dumps({'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[np.abs(sfx) > 1e-4])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'music': mfile or 'synth bed'}))
+print(json.dumps({'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[active])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'music': mfile or 'synth bed'}))
 if os.path.exists('audio/_t.wav'): os.remove('audio/_t.wav')

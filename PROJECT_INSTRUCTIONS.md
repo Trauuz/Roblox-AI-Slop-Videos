@@ -25,3 +25,10 @@
 Generated scripts and finished videos may run up to **2 minutes 30 seconds (150 seconds)**.
 Choose the length that fits the story, including narration, pauses and visual beats. Honor shorter
 requests. Let the story pass one minute when needed and end at the payoff without padding.
+
+## Audio balance
+
+Keep sound effects slightly louder than narration. Target the combined active effects at
+**1.5 dB above active narration** in RMS before final compression. Preserve relative cue
+levels so background footsteps stay softer than featured effects. Keep music and ambience
+separate. The default is SFX_OVER_VOICE_DB in audio_tools/mix.py.
