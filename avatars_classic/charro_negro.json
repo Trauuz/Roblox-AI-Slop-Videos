@@ -1,0 +1,17 @@
+{
+  "name": "charro_negro",
+  "role": "El Charro Negro, cursed rider",
+  "height": 1.08,
+  "body_colors": {
+    "head": "#161522",
+    "torso": "#161522",
+    "left_arm": "#161522",
+    "right_arm": "#161522",
+    "left_leg": "#161522",
+    "right_leg": "#161522"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": 11871465972,
+  "pants": 5330985959
+}
