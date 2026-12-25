@@ -39,6 +39,8 @@ Before the first video in a session, read:
 1. `bounce/STORY_PIPELINE.md` (all rules: hooks, sets, props, verbs, checks): the whole file.
 2. The docstring at the top of `bounce/tools/plan_story.py` (the plan.json format and every verb).
 3. `examples/demo/plan.json` (a small working example).
+4. [Cinematography and walking](cinematography.md) for shot examples, pacing, lighting
+   and a tested clip-level walk and camera setup. Apply it to new scenes unless the user directs otherwise.
 
 Then fill in every beat:
 - `"cast"`: role -> character name (`{"leo": "red", "mia": "mia"}`).
@@ -47,10 +49,19 @@ Then fill in every beat:
   `[x, y, yaw]`, yaw 0 faces the camera), `"do"` (actions on words: `"at": "w3"` = the 4th word of that beat).
 - **Beat 1 is the hook:** the rule happening with big motion from the first frame (run, fall, crash, crowd...).
 - Every object, place and action a line names must be on screen (props, `hold`, verbs). See STORY_PIPELINE.
-- Plan shots around discoveries and decisions. Use automatic coverage for simple movement.
-  Write explicit `"shots"` for clues, reactions and reveals. Start at 0. Keep screen direction consistent.
-  Frame the clue large enough to read, then show who notices it. Hold still on an important reaction.
-  Use a gentle push for a secret, follow a moving character, and keep the hook moving. Sizes are `wide`, `medium`, `close`, `xclose`.
+- **Plan the camera around what the audience learns.** For each shot name the subject, the change
+  the viewer should notice, and the action that motivates the cut. Use explicit `"shots"` for travel,
+  exchanges, physical jokes and reveals. Start at 0. Save automatic coverage for simple incidental action.
+  Use a moving close view to establish the emotion, open out to show relationships and rise only when
+  the surroundings explain the stakes. Choose a different opening if the premise needs it.
+- **Follow the action.** Keep faces above the captions, hold screen direction and let landmarks move
+  behind the cast. Track backward at walking speed. Let the characters supply the bounce. Start with
+  0.7–1.3 s per conversational angle. Cut faster for a physical detail, slower for a geography reveal.
+  Cut from a cause to the person who notices, then show what they do about it.
+- **Keep people walking through cuts.** Use a single beat with multiple shots for an uninterrupted path.
+  For sustained walking apply the clip-level nine-frame step in the guide. Stagger the walkers' footfalls,
+  leave room for arm swings and keep them moving through dialogue. Give each listener a glance or small
+  reaction while their feet continue on course. Use the brisk gait for quick entrances.
 - Busy places get extras automatically; `"life": [walkers, groups]` changes it (`[0, 0]` = nobody).
 - If no set fits a place in the script, you can build one (STORY_PIPELINE "Making and keeping new sets"), or pick
   the closest set. Tell the user which.
@@ -58,8 +69,10 @@ Then fill in every beat:
 - Keep `"caption_style": "phrase"` at the top of new plans. Preserve existing styles on revisions.
 - Mark direct dialogue with `speak` using exact word ranges. Follow STORY_PIPELINE “Dialogue and reveals”.
   Give the listener a timed blink, head turn or expression change. Keep narration off the characters’ mouths.
-- Choose lighting by time and mood. Try room_warm or room_night in bedrooms. Track props, costumes,
-  expressions and positions through cuts. Give recurring characters a distinct gesture.
+- **Light for continuity.** Outdoors, use low warm side light, cool fill and long shadows for early or
+  late daylight. Keep light direction consistent across cuts. At night, separate faces from dark
+  backgrounds with local light and warm accents. Use room_warm or room_night in bedrooms.
+  Carry positions, costumes, props and expressions across cuts. Give recurring characters a distinct gesture.
 
 ## 4. Voice
 
@@ -73,11 +86,20 @@ If either exceeds 150 seconds, tighten the edit and recheck. Get permission befo
 If the user recorded their own voice, put it at
 `bounce/clips/<name>/audio/vo_raw.mp3` first; it always wins. `--redo` makes a fresh voice after a script change.
 
+Once word timings exist, align cuts to the actual words and foot plants. Recheck travel distance,
+beat indices and the length of the opening reveal. A short voice line may need a simpler camera move.
+
 ## 5. Check and fix (repeat until 0 problems)
 
 ```
 python make_video.py check <name>
 ```
+
+Check movement for **every character, extra, animal, mount and vehicle**, including custom Blender
+animation. Follow [Movement checks](cinematography.md#movement-checks) before final rendering.
+For each moving subject compare the intended path, facing, gait and stopping point. The TRAVEL
+check covers standard forward walking and running. For custom rigs, check final world transforms
+after all animation overrides. Keep intentional side steps, backing up and stationary actions distinct.
 
 Fix **every** problem it lists in plan.json, then run it again. What the tags mean and how to fix each is in
 STORY_PIPELINE section 5 (PICTURE, BACK, BLOCK, INSIDE, EDGE, TINY, CLIP, HOOK). Typical fixes: turn people to face
@@ -94,6 +116,15 @@ python make_video.py preview <name>
 Then **look at the contact sheets yourself**: `bounce/clips/<name>/sheet_01.jpg`, `sheet_02.jpg`, ... (one row = a
 few seconds). Check: the right place for each line, faces visible, nobody tiny or cut off, no camera inside a wall,
 the hook moves. Fix what's wrong in plan.json, then check + preview again. One or two rounds is normal.
+
+Review each moving subject at the start, in motion, through turns and at the stop. Watch at normal
+speed and inspect consecutive frames over two steps and both sides of each cut. For mounts check
+hoof contact and saddle alignment. If the camera hides the path, verify from a fixed side or overhead
+view. Fix unintended sliding or sideways travel and recheck the affected shots before final rendering.
+Check the planted shoe against the ground, opposite arm swing, staggered steps and consistent travel.
+Check the widest formation for cropped shoulders and the closest view for faces behind captions.
+Watch the horizon for footfall jitter. Fix sliding, early stops or a reset to standing between lines.
+Compare matched light and shadow direction, face detail and the visibility of the action at night.
 
 Review the opening, each clue and the final reveal at phone size with sound off. Inspect adjacent frames
 around dialogue to confirm that only the speaker's mouth moves and the listener reacts on cue. Check that

@@ -3,6 +3,9 @@
 
     msgs = check(S)          # S = an anim.Scene built by story.build(i)
 
+TRAVEL checks forward walk segments for all actors including extras. For custom rigs,
+call check_travel on the final world transforms for each continuous forward move.
+
 Flags, per shot (sampled just after the cut and at its middle):
   BACK    the subject's face is turned more than 80 deg from the lens (Roblox faces are decals: side/back = no face)
   BLOCK   another character or a box prop sits between the lens and the subject's head
@@ -181,9 +184,59 @@ def _shot_problems(S, t, cam, subj, others):
     return out
 
 
+def check_travel(name, samples):
+    """Return errors for one forward move. Samples are (seconds, x, y, forward_x, forward_y).
+    Use the body's world forward vector, independent of camera and head motion.
+    Allow short turn transients and ignore stationary holds and tiny displacements.
+    """
+    previous = None
+    start = None
+    distance = 0.0
+    for sample in samples:
+        t, x, y, fx, fy = sample
+        if previous is not None:
+            t0, x0, y0, _, _ = previous
+            dx, dy = x - x0, y - y0
+            step = math.hypot(dx, dy)
+            if step > 1e-5 and math.hypot(fx, fy) < 1e-6:
+                return [f"TRAVEL: {name} has no horizontal forward axis at {t:.2f}s"]
+            angle = math.degrees(math.atan2(abs(dx * fy - dy * fx), dx * fx + dy * fy))
+            if step > 1e-5 and angle > 20:
+                if start is None:
+                    start = t0
+                distance += step
+                if t - start >= 0.20 and distance >= 0.25:
+                    return [f"TRAVEL: {name} faces {angle:.0f} degrees off its path at "
+                            f"{start:.2f}-{t:.2f}s. Align the body with travel and recheck foot contact."]
+            else:
+                start = None
+                distance = 0.0
+        previous = sample
+    return []
+
+
+def _walk_problems(S):
+    for actor in S.actors:
+        for start, end, _ in getattr(actor, "_wk", {}).get("segs", []):
+            start, end = max(0.0, start), min(S.duration, end)
+            if end <= start:
+                continue
+            track = []
+            for i in range(math.ceil((end - start) * 24) + 1):
+                t = min(start + i / 24, end)
+                if not actor.visible_at(t):
+                    yield from check_travel(actor.name, track)
+                    track = []
+                    continue
+                pose = actor.sample(t)
+                yaw = math.radians(pose["root.yaw"])
+                track.append((t, pose["root.x"], pose["root.y"], -math.sin(yaw), math.cos(yaw)))
+            yield from check_travel(actor.name, track)
+
+
 def check(S, fps=12):
     S.prepare()
-    msgs = []
+    msgs = list(_walk_problems(S))
     cuts = sorted(S.cuts, key=lambda c: c[0])
     cast = [a for a in S.actors if not getattr(a, "extra", False)]
     for k, (t0, cam) in enumerate(cuts):

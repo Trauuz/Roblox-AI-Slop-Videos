@@ -428,6 +428,7 @@ the review of earlier videos.
 | tag | what it means | fix |
 |---|---|---|
 | PICTURE | the line names a word from `core/picture_words.json` and the beat stages none of its evidence | stage it (set, named prop, `hold` item, verb, face, creature); if it can't be built, rewrite the line BEFORE voicing. A beat may waive a word with `"not_shown": {"word": "why"}` (e.g. "the remote went missing"); every waiver is printed for the user |
+| TRAVEL | A forward walker faces more than 20 degrees away from travel for at least 0.20 s over at least 0.25 studs | Align the body with the path. For custom rigs and mounts, [check final world motion](../.codex/skills/make-town-video/cinematography.md#movement-checks) after Blender overrides. |
 | BACK | the subject's face is turned more than 80 deg from the lens | turn the subject toward the camera or move the camera (`waz` in front of the face) |
 | BLOCK | a cast member or a box prop is between the lens and a subject | move the camera or the blocker |
 | INSIDE | the camera is inside a body or prop | move the camera |

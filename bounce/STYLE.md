@@ -58,6 +58,10 @@ The slap video animates characters on 2s (30 fps) while its camera moves at 60 f
 
 ## 3. Move recipes
 
+For sustained travel and walk-and-talk scenes use the [moving scene guide](../.codex/skills/make-town-video/cinematography.md).
+Its nine-frame step at **24 fps** and shot timings take precedence for those scenes. The brisk gait
+below remains the engine default for short moves. Keep the guide's gait override local to the clip.
+
 **Walk (brisk / carrying):** cycle 10 fr (one step per 5 fr). Legs ±25–35° at contact, stiff (R6). Torso leans
 5–10° forward. Body bob 0.07–0.1 stud, lowest 0.5 fr after contact, highest at passing (feet lift 0.2–0.3).
 Arms swing opposite the legs when free; when carrying, locked forward with no swing, load bobs 1 fr behind.
