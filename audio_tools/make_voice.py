@@ -10,7 +10,8 @@ Three ways to make the voice (pick one in settings.json -> "voice" -> "provider"
     kokoro      FREE. Runs on your own computer, works offline. Downloads ~340 MB the first time.
     elevenlabs  The best voices. Needs an ElevenLabs key in keys.env (free plan: about 10 minutes a month).
 
-If the picked one fails, the free ones are tried next, so you always get a voice.
+Edge uses phrase-level delivery by default. A clip's performance.json can direct each phrase.
+Set voice.expressive to false for a single pass. Free providers are tried if the chosen one fails.
 """
 import argparse
 import asyncio
@@ -106,6 +107,10 @@ def make(clip, provider=None, voice=None, speed=None):
     text = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
     out_dir = os.path.join(clip, "audio")
     os.makedirs(out_dir, exist_ok=True)
+    rows = None
+    if provider == "edge" and cfg.get("expressive", True):
+        import performance
+        rows = performance.directions(text, clip)
     for old in ("vo_raw.mp3", "vo_raw.wav"):
         if os.path.exists(os.path.join(out_dir, old)):
             os.remove(os.path.join(out_dir, old))
@@ -114,7 +119,10 @@ def make(clip, provider=None, voice=None, speed=None):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")
         v = (v or DEFAULT_VOICE[p]).split(" ")[0]
         try:
-            path = PROVIDERS[p](text, v, speed, out_dir)
+            if p == "edge" and rows:
+                path = performance.render(rows, v, speed, out_dir)
+            else:
+                path = PROVIDERS[p](text, v, speed, out_dir)
             print("voice made with %s (%s) -> %s" % (p, v, path))
             return path
         except Exception as e:  # noqa: BLE001  (try the next free one)

@@ -81,8 +81,10 @@ def cmd_voice(a):
     have = glob.glob(os.path.join(d, "audio", "vo_raw.*"))
     if not have or a.redo:
         make_voice(d)
-    subprocess.run([sys.executable, os.path.join(B, "tools", "vo_prep.py"), d, os.path.join(d, "script.txt"),
-                    str(a.target)], check=True)
+    cmd = [sys.executable, os.path.join(B, "tools", "vo_prep.py"), d, os.path.join(d, "script.txt"), str(a.target)]
+    if getattr(a, "keep_timing", False):
+        cmd.append("--keep-timing")
+    subprocess.run(cmd, check=True)
 
 
 def cmd_dub(a):
@@ -237,6 +239,7 @@ def main():
     ap.add_argument("--text")
     ap.add_argument("--target", type=float, default=89.0)
     ap.add_argument("--jobs", default=None)
+    ap.add_argument("--keep-timing", action="store_true", help="voice: preserve recorded pauses, start and duration")
     ap.add_argument("--redo", action="store_true", help="voice: make a new voice even if one exists")
     ap.add_argument("--final", action="store_true", help="demo: full quality 1080x1920")
     a = ap.parse_args()

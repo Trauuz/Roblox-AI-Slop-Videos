@@ -110,7 +110,11 @@ decides the set (section 3).
 python make_video.py voice <name> --target <seconds>
 ```
 
-This makes `audio/vo_raw.*` (if there is none yet), tightens pauses, speeds the voice to the target length and force-aligns every word into `timings.json`.
+Follow the [voice directions](../.codex/skills/make-town-video/SKILL.md#4-voice) for each change in emotion.
+A recording in audio/vo_raw.wav or audio/vo_raw.mp3 takes priority. For a timed performance pass
+`--keep-timing` to retain its full length and pauses. Otherwise the program tightens pauses and
+can speed up to meet the target. Edge uses performance.json when present and automatic phrasing
+otherwise. Review timings.json against the final speech before rendering.
 
 ## 3. Staging: `plan.json` (automatic) or a hand-written `story.py`
 
@@ -265,8 +269,8 @@ actor and the distance to the camera.
   Before using any other catalogue model, check it with `tools/model_preview.py`.
 - **Signs:** keep window sills, trims and other boxes out of the area in front of text.
 - **Dark scenes:** night looks must keep faces readable (hall_night: ambient 0.9, lights 0.4).
-- **Sound balance:** effects calibrated to peak about 5 dB over the voice RMS. Footsteps are light (walk 0.14), the
-  music bed is 21 dB under the voice, ambience 26-34 dB under. Effects support the voice and never compete with it.
+- **Sound balance:** follow PROJECT_INSTRUCTIONS.md for the active effects level, 1.5 dB above
+  active speech before compression. Place loud accents clear of stressed words and keep footsteps light.
 
 ### Plan features added for cold_turkey (2026-11-18)
 

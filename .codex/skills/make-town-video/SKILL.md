@@ -76,6 +76,45 @@ Then fill in every beat:
 
 ## 4. Voice
 
+Direct the performance before generating audio. Preserve the exact spoken words and the user's chosen voice.
+Plan each change in what the narrator knows, wants or fears. Mark a single important word per thought.
+
+- Start like someone urgently telling a friend what happened. Move quickly through familiar details.
+  Stretch the trigger word slightly, then let the consequence land on a lower note.
+- Contrast a quick buildup with a short, dry response. On a repeated joke, vary the timing each time.
+  For quoted dialogue let the narrator briefly act the line, then return to the storytelling register.
+- Let fear catch the breath. Drop the pitch and volume on a private realization. Leave a short gap,
+  then let the voice jump on the word that changes everything. Save the strongest reaction for that turn.
+  For a tender ending, release the tension and finish softly. Follow the scene's actual mood.
+- Aim for 0.07–0.16 s between connected thoughts and 0.20–0.45 s before a reveal. Reserve a longer
+  pause for a visible reaction. Keep breaths that carry emotion. Never put acting notes into captions.
+
+**Acted narration.** When the voice is open and Sound is available, use its speech workflow for a directed
+take. Keep one narrator across the story. Give each timed phrase a playable direction, such as starting
+confidently, seeing an empty seat, then struggling to finish. Render clean speech and listen to the take.
+Keep original audio separately. Save a level-balanced working copy as audio/vo_raw.wav and use
+`python make_video.py voice <name> --keep-timing` to align it without trimming breaths or speeding it up.
+Use this option for any recording with deliberate timing. It preserves duration and ignores --target.
+Honor existing recordings, explicit provider preferences and requests for local processing.
+
+**Built-in voice.** For the standard Edge workflow, write performance.json in the clip folder when
+the emotional turn matters. The program uses sentence-level cues if the file is absent. Example
+for a twelve-word line that opens confidently and ends with a shocked admission:
+
+```json
+[
+  {"end": 8, "tone": "hook", "stress": 5, "pause": 0.42},
+  {"end": 11, "tone": "hushed", "pause": 0.29},
+  {"end": 12, "tone": "disbelief"}
+]
+```
+
+`end` counts words cumulatively from the start of script.txt, splitting on spaces. Cover each word once.
+Optional `stress` counts from 1 within this phrase. Optional `pause` is seconds after it (0–0.60).
+Choose hook, story, dry, question, hushed, rush, delighted, alarm, disbelief or relief.
+Use whole phrases so speech flows. Set voice.expressive to false to use the single-pass Edge read.
+Other built-in providers use their existing settings.
+
 ```
 python make_video.py voice <name> --target <seconds>
 ```
@@ -85,6 +124,10 @@ Uses the voice in settings.json (free Microsoft voice by default; falls back to 
 If either exceeds 150 seconds, tighten the edit and recheck. Get permission before changing user-supplied text.
 If the user recorded their own voice, put it at
 `bounce/clips/<name>/audio/vo_raw.mp3` first; it always wins. `--redo` makes a fresh voice after a script change.
+
+Listen through the isolated take and final mix. Confirm the hook sounds engaged, the emotional change
+is audible without pictures and the last word remains clear. Time loud effects between stressed syllables.
+Correct misaligned captions by ear, especially after a gasp or a pause. Keep the words unchanged.
 
 Once word timings exist, align cuts to the actual words and foot plants. Recheck travel distance,
 beat indices and the length of the opening reveal. A short voice line may need a simpler camera move.
@@ -148,7 +191,7 @@ Run it in the background if you can. If the computer struggles, set `"render_job
 
 - Tell them the file: `bounce/clips/<name>/out.mp4` (1080x1920, ready for YouTube Shorts / TikTok). Open the
   folder for them if you can.
-- Say what you checked (the pictures) and what you could not (you can't hear it): ask them to listen to the voice.
+- Report which picture and audio checks you completed. If playback was unavailable, say so.
 - **Music (optional):** without a music file, a soft background bed is made automatically. For real music: free
   instrumental tracks from the YouTube Audio Library (studio.youtube.com -> Audio library) or pixabay.com/music.
   Save it as `bounce/clips/<name>/audio/music.mp3` (no singing!), then run `python make_video.py post <name>` (a

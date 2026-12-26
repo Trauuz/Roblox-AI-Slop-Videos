@@ -1,6 +1,6 @@
 """Prepare an external voiceover: tighten pauses, speed to a target length, force-align every word.
 
-    python bounce/tools/vo_prep.py <clip_dir> <script.txt> [target_seconds=89] [max_pause=0.22]
+    python bounce/tools/vo_prep.py <clip_dir> <script.txt> [target_seconds=89] [max_pause=0.22 | --keep-timing]
 
 Reads <clip_dir>/audio/vo_raw.(mp3|wav). Writes <clip_dir>/audio/vo.wav (48 kHz mono) and
 <clip_dir>/timings.json = {"words": [...], "times": [[start, end], ...]}.
@@ -19,7 +19,9 @@ import narrate as N  # noqa: E402
 
 clip, script = sys.argv[1], sys.argv[2]
 target = float(sys.argv[3]) if len(sys.argv) > 3 else 89.0
-maxp = float(sys.argv[4]) if len(sys.argv) > 4 else 0.22
+keep_timing = "--keep-timing" in sys.argv[4:]
+default_pause = 0.60 if os.path.isfile(os.path.join(clip, "performance.json")) else 0.22
+maxp = float(sys.argv[4]) if len(sys.argv) > 4 and not keep_timing else default_pause
 A = os.path.join(clip, "audio")
 raw = [os.path.join(A, f) for f in os.listdir(A) if f.startswith("vo_raw")][0]
 SR = N.SR
@@ -41,14 +43,17 @@ def write(path, a, sr):
 
 
 a = read(raw, SR)
-a = N.tidy(a, SR, maxp)
+if not keep_timing:
+    a = N.tidy(a, SR, maxp)
 d0 = len(a) / SR
-speed = min(1.25, max(1.0, d0 / target))
+speed = 1.0 if keep_timing else min(1.25, max(1.0, d0 / target))
 tight = os.path.join(A, "_tight.wav")
 write(tight, a, SR)
 out48 = os.path.join(A, "vo.wav")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tight, "-filter:a", "atempo=%.4f" % speed, "-ar", "48000",
-                "-ac", "1", out48], check=True)
+cmd = ["ffmpeg", "-v", "error", "-y", "-i", raw if keep_timing else tight]
+if speed != 1.0:
+    cmd += ["-filter:a", "atempo=%.4f" % speed]
+subprocess.run(cmd + ["-ar", "48000", "-ac", "1", out48], check=True)
 a = read(out48, SR)
 dur = len(a) / SR
 toks = open(script, encoding="utf8").read().split()
