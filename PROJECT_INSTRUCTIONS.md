@@ -7,11 +7,11 @@
   existing guidance and update the relevant rule or skill here. Create a new file only when
   needed. Preserve unrelated instructions and settings, resolve conflicts and apply the latest
   rules going forward. Keep individual story choices scoped to that story.
-- Save requested deliverables under `%USERPROFILE%\Desktop\Roblox AI Studio`. Use descriptive
-  filenames and project subfolders for scripts, code, assets, textures, materials, references,
-  documents and exports. Check contents before replacing anything and avoid duplicates.
-  When a tool produces working files in the repository, copy requested results to the Desktop
-  folder and verify the copies.
+- Keep all skill changes, instructions, personas, character assets, scripts, configuration,
+  and working files in D:\GitHub\Roblox AI Slop Videos. Do not duplicate them on the Desktop.
+- Save only requested video outputs under %USERPROFILE%\Desktop\Roblox AI Studio.
+  Use descriptive filenames and verify the exported videos. Follow explicit user requests
+  for other destinations.
 - You may inspect, organize, create and update files within these two locations. Get explicit
   authorization before writing elsewhere. Always ask before deleting files or folders, making
   destructive changes, installing dependencies (including via `setup_check.py --fix`), changing

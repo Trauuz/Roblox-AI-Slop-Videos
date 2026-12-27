@@ -13,8 +13,7 @@ beginners. Show them the script as plain text and ask before building.
 1. If there's no premise, pitch ideas (section 6) and let the user pick. Ask at most one question.
 2. Follow PROJECT_INSTRUCTIONS.md. Let the story determine the runtime up to 150 seconds.
    Estimate spoken time including pauses and visual beats. End when the payoff lands.
-3. Cast: use the bundled characters (`python make_video.py cast`, picture `assets/cast_lineup.jpg`). Use short,
-   original names (Leo, Mia, Jax...).
+3. Read [personas.json](../../../personas.json) for casting. Use its main character as the lead and everyone else as extras unless the user specifies otherwise. Preserve existing scripts and casts. Use the display name in dialogue and the avatar ID in the cast.
 4. If `my-notes/what-works.md` exists, read it first: the user's own results beat anything in this file.
 
 ## 2. The numbers

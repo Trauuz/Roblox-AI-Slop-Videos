@@ -30,8 +30,8 @@ python make_video.py cast
 ```
 
 That makes `bounce/clips/<name>/` with `script.txt` and a starter `plan.json` (one beat per sentence).
-Look at `assets/cast_lineup.jpg` to choose who plays whom. Ask the user only if they care ("Want to pick the
-characters, or should I?"). Need someone who doesn't exist (a coach, a robot kid)? Use the `new-character` skill.
+Read [personas.json](../../../personas.json) for casting. Use its main character as the lead and everyone else as extras unless the user specifies otherwise. Preserve existing scripts and casts. Check available IDs with `python make_video.py cast`.
+Need someone who doesn't exist (a coach, a robot kid)? Use the `new-character` skill.
 
 ## 3. Stage it: write plan.json
 
@@ -43,7 +43,7 @@ Before the first video in a session, read:
    and a tested clip-level walk and camera setup. Apply it to new scenes unless the user directs otherwise.
 
 Then fill in every beat:
-- `"cast"`: role -> character name (`{"leo": "red", "mia": "mia"}`).
+- `"cast"`: role -> character name (`{"bubba": "bubbaa", "mia": "mia"}`).
 - Each beat: `"set"` (the place the line names: school_front, school_hall, cafeteria, bedroom, driveway, park,
   playground, dining_room, doctor_office, north_pole, baseplate, ...), `"place"` (where everyone stands:
   `[x, y, yaw]`, yaw 0 faces the camera), `"do"` (actions on words: `"at": "w3"` = the 4th word of that beat).

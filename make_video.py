@@ -221,14 +221,19 @@ def cmd_cast():
     """Every character you can put in a video (assets/avatars_classic/<name>)."""
     base = os.path.join(ROOT, "assets", "avatars_classic")
     names = sorted(n for n in os.listdir(base) if os.path.exists(os.path.join(base, n, "avatar.json")))
-    roles = {}
-    for n in names:
-        spec = os.path.join(ROOT, "avatars_classic", n + ".json")
-        if os.path.exists(spec):
-            roles[n] = json.load(open(spec, encoding="utf8")).get("role", "")
-    print("%d characters (picture of all of them: assets/cast_lineup.jpg; after adding characters: python tools/cast_picture.py):" % len(names))
-    for n in names:
-        print("  %-12s %s" % (n, roles.get(n, "")))
+    with open(os.path.join(ROOT, "personas.json"), encoding="utf8") as f:
+        roster = json.load(f)
+    lead = roster["main_character"]
+    print("%d characters (roles from personas.json)" % len(names))
+    for n in sorted(names, key=lambda name: name != lead):
+        label = "Main (%s)" % roster["display_name"] if n == lead else "Extra"
+        role = roster["roles"].get(n)
+        if not role:
+            spec = os.path.join(ROOT, "avatars_classic", n + ".json")
+            if os.path.exists(spec):
+                with open(spec, encoding="utf8") as f:
+                    role = json.load(f).get("role")
+        print("  %-12s %-15s %s" % (n, label, role or "Background character"))
 
 
 def main():

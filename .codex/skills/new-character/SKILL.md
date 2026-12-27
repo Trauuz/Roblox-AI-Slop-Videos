@@ -9,6 +9,8 @@ Everything is explained for beginners in `CHARACTERS.md`. You run the commands; 
 
 ## 1. See who exists
 
+Read [personas.json](../../../personas.json). Add a short role description under roles for every new avatar ID. New characters are extras unless the user assigns the lead. Keep the roster in sync when renaming or removing characters.
+
 `python make_video.py cast` lists names. The picture is `assets/cast_lineup.jpg` (look at it yourself to pick
 clothes/hair to mix, and show the user if they want to choose).
 
