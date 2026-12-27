@@ -1,0 +1,19 @@
+{
+  "name": "bubbaa",
+  "role": "classmate in a white knit hat and black tie",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#E6B693",
+    "torso": "#E6B693",
+    "left_arm": "#E6B693",
+    "right_arm": "#E6B693",
+    "left_leg": "#E6B693",
+    "right_leg": "#E6B693"
+  },
+  "face": "assets/generated/faces/bubbaa.png",
+  "accessories": [
+    139952763739095
+  ],
+  "shirt": null,
+  "pants": null
+}

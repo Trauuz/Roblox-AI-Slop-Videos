@@ -1,0 +1,56 @@
+{
+ "mode": "render",
+ "chars": {
+  "bubbaa": {
+   "avatar": "bubbaa",
+   "joints": {
+    "Torso": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "Head": [
+     -0.0,
+     -0.03491,
+     0.0
+    ],
+    "Left Arm": [
+     0.10472,
+     0.0,
+     -0.0
+    ],
+    "Right Arm": [
+     -0.10472,
+     -0.0,
+     0.0
+    ],
+    "Left Leg": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "Right Leg": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "face": null,
+   "yaw": 0.19198621771937624,
+   "z": 0.0,
+   "cam_az": 0.0
+  }
+ },
+ "joint_order": {
+  "Torso": "XYZ",
+  "Head": "XYZ",
+  "Left Arm": "XZY",
+  "Right Arm": "XZY",
+  "Left Leg": "XZY",
+  "Right Leg": "XZY"
+ },
+ "out": "C:/Users/trist/Desktop/Roblox AI Studio/Bubbaa",
+ "res": 920,
+ "samples": 6,
+ "engine": "cycles"
+}

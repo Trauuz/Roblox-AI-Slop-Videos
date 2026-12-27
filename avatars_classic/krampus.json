@@ -1,0 +1,17 @@
+{
+  "name": "krampus",
+  "role": "Krampus, winter visitor",
+  "height": 1.16,
+  "body_colors": {
+    "head": "#3a1c22",
+    "torso": "#3a1c22",
+    "left_arm": "#3a1c22",
+    "right_arm": "#3a1c22",
+    "left_leg": "#3a1c22",
+    "right_leg": "#3a1c22"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": 11871465972,
+  "pants": 5330985959
+}
