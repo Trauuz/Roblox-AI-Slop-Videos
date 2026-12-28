@@ -130,8 +130,8 @@ The camera does **not** bounce on normal moves; the characters do. It never stop
 
 ## 5. Look
 
-Roblox Studio **Future** lighting. Hard-ish sun (1–2° angle), soft penumbra, blue-violet shadow fill;
-bloom (threshold 0.9, intensity 0.3 by day, 0.6+ at night); daytime saturation 1.1×, night 1.4–1.6× with
+Roblox Studio **Future** lighting. Use EEVEE Fast GI in previews and finals. Daylight uses warm sun (6° angle), soft shadows and cool sky fill.
+Bloom (threshold 0.9, intensity 0.3 by day, 0.6+ at night); daytime saturation 1.1×, night 1.4–1.6× with
 +0.2 contrast; pastel interiors overexposed +0.7 EV. DOF: wides off, mediums f/4, night/close f/1.4–2 with
 background blur 8–12 px at 540 wide. Distance haze from ~60 studs by day. **No motion blur.** Sets are full
 (skybox, houses, trees, props): no dead sky.

@@ -4,13 +4,13 @@
             [--frames a-b] [--blur 0.5] [--dof 0] [--quality auto|preview|final] [--look day|night|interior]
 
 Uses the project's R6 avatars (assets/avatars/<name>, real Roblox meshes) through blender/rbx_import.py.
-EEVEE, Standard view transform, Roblox "Future"-like look (render/sets.py LOOKS): sun with a 2 deg penumbra,
-blue-violet ambient, compositor bloom + saturation/contrast grade, distance haze, auto depth of field.
+EEVEE, Standard view transform, Roblox "Future"-like look (render/sets.py LOOKS): soft directional sunlight,
+cool daylight fill, compositor bloom + saturation/contrast grade, distance haze, auto depth of field.
 
 --dof   0 (default) = automatic from the look: background blur by shot size (framed height at the camera
           target): wides sharp, mediums ~3 px, close-ups ~6 px by day; night 5/8.5/11 px (at 540 wide).
         >0 = fixed physical f-stop (old behaviour), <0 = off.
---quality  preview (fast, ~0.2 s/frame at 540x960) | final (more shadow rays, raytraced GI, AO). auto = final
+--quality  preview (lower sampling) | final (more rays for indirect light and shadows). auto = final
           when the width is >= 1080 or --samples >= 32.
 --look  override the set's look. bake.json may also carry "look": "<name>" or {key: value} overrides.
 """
@@ -68,18 +68,22 @@ if FR:
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"
-for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
-                  ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),
-                  ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0 if final else 0.5),
-                  ("bokeh_max_size", 60.0), ("gi_diffuse_bounces", 2)):
-    try:
-        setattr(ee, attr, val)
-    except Exception:
-        pass
-try:
-    ee.ray_tracing_options.resolution_scale = "2"
-except Exception:
-    pass
+# EEVEE Fast GI uses the ray tracing pass. Keep it active at both quality levels
+# so the preview shows the same lighting and contact shadows as the export.
+ee.use_shadows = True
+ee.shadow_ray_count = 4 if final else 2
+ee.shadow_step_count = 16 if final else 8
+ee.shadow_resolution_scale = 1.0 if final else 0.5
+ee.use_raytracing = True
+ee.ray_tracing_method = "SCREEN"
+ee.ray_tracing_options.resolution_scale = "2"
+ee.fast_gi_method = "GLOBAL_ILLUMINATION"
+ee.fast_gi_distance = 16.0  # studs, enough to pick up nearby floors and walls
+ee.fast_gi_resolution = "2" if final else "4"
+ee.fast_gi_ray_count = 4 if final else 2
+ee.fast_gi_step_count = 16 if final else 8
+ee.fast_gi_quality = 0.75 if final else 0.35
+ee.bokeh_max_size = 60.0
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "None"
 scene.view_settings.exposure = 0.0

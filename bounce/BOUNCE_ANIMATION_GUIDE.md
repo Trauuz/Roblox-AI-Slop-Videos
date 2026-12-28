@@ -455,14 +455,15 @@ flat side-on group wides.
 
 ## 7. Look: lighting, colour, depth of field, haze, sets
 
-The reference look is Roblox Studio **"Future" lighting**: a hard-ish sun with a soft penumbra, blue-violet tinted
-shadows, bloom on bright and emissive things, saturated plastic colours, clean and bright.
+The reference look is Roblox Studio **"Future" lighting**: warm daylight with soft shadows, cool sky fill, bloom on bright and emissive things, saturated plastic colours, clean and bright.
+
+EEVEE Fast GI approximates bounced light from nearby visible surfaces in previews and final renders. Final renders use more samples for smoother shading.
 
 ### 7.1 Lighting presets
 | | day (baseplate, driveway) | night | interior (pastel) |
 |---|---|---|---|
-| sun | strength 2.75, elevation 52°, front-left, #fff1dc, angle 2° | 4.5, elevation 50°, front-right, #eef0ff, 2° | 1.8, elevation 60°, 6° |
-| ambient (= shadow tint) | #a7aef0 × 0.62 (blue-violet) | #565cb0 × 0.36 (navy) | #f2e4ec × 0.9 |
+| sun | strength 3.25, elevation 42°, front-left, #ffebcd, angle 6° | 4.5, elevation 50°, front-right, #eef0ff, 2° | 1.8, elevation 60°, 6° |
+| ambient (= shadow tint) | #b4c9ef × 0.46 (cool blue) | #565cb0 × 0.36 (navy) | #f2e4ec × 0.9 |
 | exposure | 0 | 0 | +0.7 EV (overexposed, lifted blacks) |
 | bloom (intensity, threshold, size) | 0.3, 0.9, 0.55 | 0.6, 0.9, 0.6 | 0.4, 0.85 |
 | grade | saturation 1.1, contrast +4 % | saturation 1.12, contrast +10 % | saturation 0.85, contrast −6 %, warm-pink lift |

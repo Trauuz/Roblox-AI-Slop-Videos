@@ -1,7 +1,7 @@
 """Sets, looks, props and effects for the bounce renderer (Blender side).
 
 Looks (LOOKS, chosen per set in SET_LOOK, overridable from bake.json "look" or --look):
-    day       Roblox Future daylight: warm sun (2 deg penumbra), blue-violet ambient, bloom 0.3, sat 1.1x,
+    day       Roblox Future daylight: warm sun with soft shadows, cool sky fill, bloom 0.3, sat 1.1x,
               pale-cyan distance haze from 60 studs, light DOF on mediums/close-ups.
     night     moonlit baseplate: same strong key (the floor stays lime), dark navy ambient, bloom 0.6,
               sat 1.5x + contrast, dark blue haze, heavy DOF.
@@ -39,8 +39,8 @@ LOOKS = {
         bloom=0.3, bloom_threshold=0.9, bloom_size=0.55,
         haze=dict(color="#cfe6f4", start=60.0, scale=160.0, max=0.72),
         dof=((18.0, 0.0), (10.0, 3.0), (5.5, 6.0)),           # (framed height studs, background blur px @540)
-        sun=dict(energy=2.75, elev=52.0, az=-38.0, color="#fff1dc", angle=2.0),
-        ambient=dict(color="#a7aef0", strength=0.62),
+        sun=dict(energy=3.25, elev=42.0, az=-48.0, color="#ffebcd", angle=6.0),
+        ambient=dict(color="#b4c9ef", strength=0.46),
     ),
     "night": dict(
         # measured on slap f10/f45: floor (88,196,72) = the plain baseplate colour fully lit, sky (3,12,22),
@@ -495,7 +495,7 @@ def _brick_mat(name="brick", c1="#a66a5c", c2="#97604f", mortar="#d4c6c0", scale
 
 def sky(scene, kind, lk):
     """World: the camera sees a painted skybox (gradient + clouds, or navy + 4-point stars); everything else is lit
-    by a flat ambient colour (blue-violet: that is what tints the shadows)."""
+    by a flat ambient colour (this tints the shadows)."""
     w = bpy.data.worlds.new("sky")
     scene.world = w
     w.use_nodes = True
@@ -638,13 +638,14 @@ def math_rad(d):
     return math.radians(d)
 
 
-def sun(energy=2.75, elev=52, az=-38, color="#fff1dc", angle=2.0, shadow=True):
+def sun(energy=3.25, elev=42, az=-48, color="#ffebcd", angle=6.0, shadow=True):
     """az in camera terms: 0 = behind the default camera (+y side), negative = screen-left (+x)."""
     s = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     s.data.energy = energy
     s.data.angle = math.radians(angle)
     s.data.color = hexcol(color)[:3]
     s.data.use_shadow = shadow
+    s.data.use_shadow_jitter = shadow and angle > 0
     a, e = math.radians(az), math.radians(elev)
     d = Vector((-math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)))
     s.rotation_mode = "QUATERNION"
